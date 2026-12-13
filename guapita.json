@@ -1,5 +1,5 @@
 {
-    "exportDate": "2026-12-13T17:57:59.234Z",
+    "exportDate": "2026-12-13T20:41:18.168Z",
     "programName": "Guapita",
     "programNotes": "",
     "startDate": "2026-12-05T23:00:00.000Z",
@@ -104,346 +104,6 @@
             "week": 1,
             "deload": false,
             "days": {
-                "Samedi": [
-                    {
-                        "cardType": "muscu",
-                        "id": "zercher",
-                        "name": "Zercher Squat",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "barre",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
-                        },
-                        "sets": [
-                            {
-                                "reps": 15,
-                                "weight": 20,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 40,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 40,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 40,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 30
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "rdl",
-                        "name": "Romanian Deadlift",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "barre",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
-                        },
-                        "sets": [
-                            {
-                                "reps": 15,
-                                "weight": 20,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 12,
-                                "weight": 40,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 12,
-                                "weight": 40,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 12,
-                                "weight": 40,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 30
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "fentes",
-                        "name": "Fentes",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "haltere",
-                        "step": 2,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2
-                        },
-                        "sets": [
-                            {
-                                "reps": 20,
-                                "weight": 10,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 20,
-                                "weight": 10,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 20,
-                                "weight": 10,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "leg_curl",
-                        "name": "Leg Curl",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "machine",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
-                        },
-                        "sets": [
-                            {
-                                "reps": 10,
-                                "weight": 20,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 20,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 20,
-                                "tech": "Pause",
-                                "restMin": 1,
-                                "restSec": 30
-                            },
-                            {
-                                "reps": 15,
-                                "weight": 12,
-                                "tech": "Unilatéral",
-                                "restMin": 1,
-                                "restSec": 0
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "leg_extension",
-                        "name": "Leg Extension",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "machine",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "none"
-                        },
-                        "sets": [
-                            {
-                                "reps": 12,
-                                "weight": 20,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 15,
-                                "weight": 10,
-                                "tech": "Unilatéral",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 15,
-                                "weight": 10,
-                                "tech": "Unilatéral",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 15,
-                                "weight": 10,
-                                "tech": "Unilatéral",
-                                "restMin": 1,
-                                "restSec": 0
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "abducteurs",
-                        "name": "Abducteurs",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "machine",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
-                        },
-                        "sets": [
-                            {
-                                "reps": 10,
-                                "weight": 35,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 35,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 10,
-                                "weight": 35,
-                                "tech": "Normal",
-                                "restMin": 1,
-                                "restSec": 0
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "adducteurs",
-                        "name": "Adducteurs",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "machine",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
-                        },
-                        "sets": [
-                            {
-                                "reps": 15,
-                                "weight": 35,
-                                "tech": "Normal",
-                                "restMin": 0,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 15,
-                                "weight": 35,
-                                "tech": "Normal",
-                                "restMin": 0,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 15,
-                                "weight": 35,
-                                "tech": "Normal",
-                                "restMin": 0,
-                                "restSec": 0
-                            }
-                        ]
-                    },
-                    {
-                        "cardType": "muscu",
-                        "id": "mollets_debout",
-                        "name": "Mollets Debout",
-                        "emoji": "🦵",
-                        "color": "#0a84ff",
-                        "materielId": "machine",
-                        "step": 2.5,
-                        "trainingMode": "normal",
-                        "pyramideConfig": null,
-                        "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
-                        },
-                        "sets": [
-                            {
-                                "reps": 20,
-                                "weight": 60,
-                                "tech": "Contraction max",
-                                "restMin": 0,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 20,
-                                "weight": 60,
-                                "tech": "Contraction max",
-                                "restMin": 0,
-                                "restSec": 0
-                            },
-                            {
-                                "reps": 20,
-                                "weight": 60,
-                                "tech": "Contraction max",
-                                "restMin": 0,
-                                "restSec": 0
-                            }
-                        ]
-                    }
-                ]
-            },
-            "startDate": "2026-12-05"
-        },
-        {
-            "week": 2,
-            "deload": false,
-            "days": {
                 "Mardi": [
                     {
                         "cardType": "muscu",
@@ -488,7 +148,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -533,7 +194,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -571,7 +233,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -615,7 +278,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -660,7 +324,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -698,7 +363,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -736,7 +402,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -781,7 +448,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ],
                 "Mercredi": [
@@ -814,7 +482,8 @@
                                 "weight": 24,
                                 "tech": "Normal"
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -852,7 +521,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -904,7 +574,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -949,7 +620,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -987,7 +659,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ],
                 "Vendredi": [
@@ -1034,7 +707,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1079,7 +753,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1124,7 +799,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1162,7 +838,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1200,7 +877,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1238,7 +916,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1276,14 +955,15 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ]
             },
-            "startDate": "2026-12-12"
+            "startDate": "2026-12-05"
         },
         {
-            "week": 3,
+            "week": 2,
             "deload": false,
             "days": {
                 "Mardi": [
@@ -1330,7 +1010,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1375,7 +1056,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1413,7 +1095,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1458,7 +1141,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1502,7 +1186,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1540,7 +1225,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1578,7 +1264,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1616,7 +1303,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ],
                 "Jeudi": [
@@ -1649,7 +1337,8 @@
                                 "weight": 24,
                                 "tech": "Normal"
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1687,7 +1376,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1739,7 +1429,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1784,7 +1475,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1822,7 +1514,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ],
                 "Vendredi": [
@@ -1869,7 +1562,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1914,7 +1608,8 @@
                                 "restMin": 0,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1959,7 +1654,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -1997,7 +1693,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2035,7 +1732,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2073,7 +1771,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2111,7 +1810,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ],
                 "Samedi": [
@@ -2158,7 +1858,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2203,7 +1904,8 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2241,7 +1943,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2285,7 +1988,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2330,7 +2034,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2368,7 +2073,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2406,7 +2112,8 @@
                                 "restMin": 1,
                                 "restSec": 0
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     },
                     {
                         "cardType": "muscu",
@@ -2451,11 +2158,12 @@
                                 "restMin": 1,
                                 "restSec": 30
                             }
-                        ]
+                        ],
+                        "video": "youtube.com"
                     }
                 ]
             },
-            "startDate": "2026-12-19"
+            "startDate": "2026-12-12"
         }
     ]
 }
