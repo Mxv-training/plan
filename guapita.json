@@ -1,8 +1,8 @@
 {
-    "exportDate": "2026-12-13T20:41:18.168Z",
+    "exportDate": "2026-12-13T20:52:22.962Z",
     "programName": "Guapita",
     "programNotes": "",
-    "startDate": "2026-12-05T23:00:00.000Z",
+    "startDate": "2026-12-13T23:00:00.000Z",
     "maxTargets": {
         "dc": 130
     },
@@ -960,7 +960,7 @@
                     }
                 ]
             },
-            "startDate": "2026-12-05"
+            "startDate": "2026-12-13"
         },
         {
             "week": 2,
@@ -2163,7 +2163,7 @@
                     }
                 ]
             },
-            "startDate": "2026-12-12"
+            "startDate": "2026-12-20"
         }
     ]
 }
