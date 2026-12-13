@@ -1,0 +1,2461 @@
+{
+    "exportDate": "2026-12-13T17:57:59.234Z",
+    "programName": "Guapita",
+    "programNotes": "",
+    "startDate": "2026-12-05T23:00:00.000Z",
+    "maxTargets": {
+        "dc": 130
+    },
+    "progressionConfig": {
+        "zercher": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "rdl": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "fentes": {
+            "type": "linear",
+            "increment": 2
+        },
+        "leg_curl": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "leg_extension": {
+            "type": "none"
+        },
+        "mollets": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "hip_thrust": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "tirage_horizontal": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "curl_biceps": {
+            "type": "linear",
+            "increment": 2
+        },
+        "shrug": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "ytw": {
+            "type": "linear",
+            "increment": 2
+        },
+        "mollets_debout": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "abducteurs": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "adducteurs": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "goblet_squat": {
+            "type": "linear",
+            "increment": 2
+        },
+        "dev_militaire_halteres": {
+            "type": "linear",
+            "increment": 2
+        },
+        "extension_triceps": {
+            "type": "linear",
+            "increment": 2
+        },
+        "pompes": {
+            "type": "linear",
+            "increment": 1.25
+        },
+        "pull_over": {
+            "type": "linear",
+            "increment": 2
+        },
+        "tirage_vertical": {
+            "type": "linear",
+            "increment": 2.5
+        },
+        "rowing_halteres": {
+            "type": "linear",
+            "increment": 2
+        },
+        "shrug_halteres": {
+            "type": "linear",
+            "increment": 2
+        },
+        "avant_bras_halteres": {
+            "type": "linear",
+            "increment": 2
+        }
+    },
+    "weeks": [
+        {
+            "week": 1,
+            "deload": false,
+            "days": {
+                "Samedi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "zercher",
+                        "name": "Zercher Squat",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 40,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 40,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 40,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "rdl",
+                        "name": "Romanian Deadlift",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 40,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 40,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 40,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "fentes",
+                        "name": "Fentes",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 20,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_curl",
+                        "name": "Leg Curl",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_extension",
+                        "name": "Leg Extension",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "none"
+                        },
+                        "sets": [
+                            {
+                                "reps": 12,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "abducteurs",
+                        "name": "Abducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "adducteurs",
+                        "name": "Adducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "mollets_debout",
+                        "name": "Mollets Debout",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 20,
+                                "weight": 60,
+                                "tech": "Contraction max",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 60,
+                                "tech": "Contraction max",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 60,
+                                "tech": "Contraction max",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "startDate": "2026-12-05"
+        },
+        {
+            "week": 2,
+            "deload": false,
+            "days": {
+                "Mardi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "hip_thrust",
+                        "name": "Hip Thrust",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 12,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 37.7,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 37.7,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 37.7,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "rdl",
+                        "name": "Romanian Deadlift",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 30,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 30,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 30,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "goblet_squat",
+                        "name": "Goblet Squat",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 16,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 16,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 16,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_extension",
+                        "name": "Leg Extension",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "none"
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 23,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 23,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 23,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12.5,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_curl",
+                        "name": "Leg Curl",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 18,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 18,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 18,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 15,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "adducteurs",
+                        "name": "Adducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 23,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 23,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 23,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "abducteurs",
+                        "name": "Abducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 29,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 29,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 29,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "mollets",
+                        "name": "Mollets",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 5,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    }
+                ],
+                "Mercredi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "dc_halteres",
+                        "name": "DC Haltères",
+                        "emoji": "🏋️",
+                        "color": "#ff453a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "none"
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 24,
+                                "tech": "Normal"
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 24,
+                                "tech": "Normal"
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 24,
+                                "tech": "Normal"
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "ytw",
+                        "name": "Y-T-W (Épaules)",
+                        "emoji": "🦾",
+                        "color": "#ff9f0a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 1.25,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 1.25,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 1.25,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "dev_militaire_halteres",
+                        "name": "Développé Militaire Haltères",
+                        "emoji": "🦾",
+                        "color": "#ff9f0a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 12,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 12,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 12,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 6,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "extension_triceps",
+                        "name": "Extension Triceps",
+                        "emoji": "💪",
+                        "color": "#ffd60a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 5,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "pompes",
+                        "name": "Pompes",
+                        "emoji": "🧘‍♂️",
+                        "color": "#ff453a",
+                        "materielId": "pdc_leste",
+                        "step": 1.25,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 1.25
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 0,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 0,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 0,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    }
+                ],
+                "Vendredi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "pull_over",
+                        "name": "Pull-Over",
+                        "emoji": "🆙",
+                        "color": "#30d158",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "tirage_vertical",
+                        "name": "Tirage Vertical",
+                        "emoji": "🚣",
+                        "color": "#30d158",
+                        "materielId": "poulie",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "tirage_horizontal",
+                        "name": "Rowing Machine",
+                        "emoji": "🚣",
+                        "color": "#30d158",
+                        "materielId": "poulie",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "rowing_halteres",
+                        "name": "Rowing Haltères",
+                        "emoji": "🚣",
+                        "color": "#30d158",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "curl_biceps",
+                        "name": "Curl Biceps",
+                        "emoji": "💪",
+                        "color": "#ffd60a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "shrug_halteres",
+                        "name": "Shrug Haltères (Trapèzes)",
+                        "emoji": "🆙",
+                        "color": "#30d158",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "avant_bras_halteres",
+                        "name": "Avant-Bras Haltères",
+                        "emoji": "💪",
+                        "color": "#ffd60a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Curl poignet",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Curl poignet",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Curl poignet",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "startDate": "2026-12-12"
+        },
+        {
+            "week": 3,
+            "deload": false,
+            "days": {
+                "Mardi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "zercher",
+                        "name": "Zercher Squat",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 40,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 40,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 40,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "rdl",
+                        "name": "Romanian Deadlift",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 40,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 40,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 40,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "fentes",
+                        "name": "Fentes",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 20,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_curl",
+                        "name": "Leg Curl",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_extension",
+                        "name": "Leg Extension",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "none"
+                        },
+                        "sets": [
+                            {
+                                "reps": 12,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "abducteurs",
+                        "name": "Abducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "adducteurs",
+                        "name": "Adducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 35,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "mollets_debout",
+                        "name": "Mollets Debout",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 20,
+                                "weight": 60,
+                                "tech": "Contraction max",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 60,
+                                "tech": "Contraction max",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 20,
+                                "weight": 60,
+                                "tech": "Contraction max",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    }
+                ],
+                "Jeudi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "dc_halteres",
+                        "name": "DC Haltères",
+                        "emoji": "🏋️",
+                        "color": "#ff453a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "none"
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 24,
+                                "tech": "Normal"
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 24,
+                                "tech": "Normal"
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 24,
+                                "tech": "Normal"
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "ytw",
+                        "name": "Y-T-W (Épaules)",
+                        "emoji": "🦾",
+                        "color": "#ff9f0a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 1.25,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 1.25,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 1.25,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "dev_militaire_halteres",
+                        "name": "Développé Militaire Haltères",
+                        "emoji": "🦾",
+                        "color": "#ff9f0a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 12,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 12,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 12,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 6,
+                                "tech": "Assis",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "extension_triceps",
+                        "name": "Extension Triceps",
+                        "emoji": "💪",
+                        "color": "#ffd60a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 5,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "pompes",
+                        "name": "Pompes",
+                        "emoji": "🧘‍♂️",
+                        "color": "#ff453a",
+                        "materielId": "pdc_leste",
+                        "step": 1.25,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 1.25
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 0,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 0,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 0,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    }
+                ],
+                "Vendredi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "pull_over",
+                        "name": "Pull-Over",
+                        "emoji": "🆙",
+                        "color": "#30d158",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 12,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "tirage_vertical",
+                        "name": "Tirage Vertical",
+                        "emoji": "🚣",
+                        "color": "#30d158",
+                        "materielId": "poulie",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 0,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "tirage_horizontal",
+                        "name": "Rowing Machine",
+                        "emoji": "🚣",
+                        "color": "#30d158",
+                        "materielId": "poulie",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 15,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "rowing_halteres",
+                        "name": "Rowing Haltères",
+                        "emoji": "🚣",
+                        "color": "#30d158",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 10,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "curl_biceps",
+                        "name": "Curl Biceps",
+                        "emoji": "💪",
+                        "color": "#ffd60a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "shrug_halteres",
+                        "name": "Shrug Haltères (Trapèzes)",
+                        "emoji": "🆙",
+                        "color": "#30d158",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "avant_bras_halteres",
+                        "name": "Avant-Bras Haltères",
+                        "emoji": "💪",
+                        "color": "#ffd60a",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Curl poignet",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Curl poignet",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 8,
+                                "tech": "Curl poignet",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    }
+                ],
+                "Samedi": [
+                    {
+                        "cardType": "muscu",
+                        "id": "hip_thrust",
+                        "name": "Hip Thrust",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 12,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 37.7,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 37.7,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 37.7,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "rdl",
+                        "name": "Romanian Deadlift",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "barre",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 20,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 30,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 30,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 30,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "goblet_squat",
+                        "name": "Goblet Squat",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "haltere",
+                        "step": 2,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 16,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 16,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 16,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_extension",
+                        "name": "Leg Extension",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "none"
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 23,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 23,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 23,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 12.5,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "leg_curl",
+                        "name": "Leg Curl",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 10,
+                                "weight": 18,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 18,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 18,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 15,
+                                "tech": "Unilatéral",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "adducteurs",
+                        "name": "Adducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 23,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 23,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 23,
+                                "tech": "Pause",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "abducteurs",
+                        "name": "Abducteurs",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 29,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 29,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 15,
+                                "weight": 29,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            }
+                        ]
+                    },
+                    {
+                        "cardType": "muscu",
+                        "id": "mollets",
+                        "name": "Mollets",
+                        "emoji": "🦵",
+                        "color": "#0a84ff",
+                        "materielId": "machine",
+                        "step": 2.5,
+                        "trainingMode": "normal",
+                        "pyramideConfig": null,
+                        "progressionConfig": {
+                            "type": "linear",
+                            "increment": 2.5
+                        },
+                        "sets": [
+                            {
+                                "reps": 15,
+                                "weight": 5,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 0
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            },
+                            {
+                                "reps": 10,
+                                "weight": 10,
+                                "tech": "Normal",
+                                "restMin": 1,
+                                "restSec": 30
+                            }
+                        ]
+                    }
+                ]
+            },
+            "startDate": "2026-12-19"
+        }
+    ]
+}
