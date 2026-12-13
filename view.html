@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>2MAN1PUMP Carnet</title>
+    <link rel="apple-touch-icon" href="icon-carnet.png"><link rel="icon" type="image/png" href="icon-carnet.png">
+    <!-- PWA / Standalone mode — masque la barre Safari sur iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="2MAN1PUMP">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0B0C0A">
+    <!-- Manifest inline pour PWA Android -->
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%222MAN1PUMP Carnet%22,%22short_name%22:%222MAN1PUMP%22,%22display%22:%22standalone%22,%22background_color%22:%22%230B0C0A%22,%22theme_color%22:%22%230B0C0A%22,%22start_url%22:%22.%2Fview.html%22}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0C0A; --card: #17191A; --card-soft: #22251F;
+            --yellow: #ffd60a; --blue: #8EA6F0; --accent: #8EA6F0;
+            --text-dim: #A3A597; --text-soft: #C2C3B8; --divider: #2E322C;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+            background: var(--bg); color: #F3F1EA; margin: 0;
+            height: 100vh; overflow: hidden; overscroll-behavior: none;
+        }
+        /* Le document ne défile PAS : tout le scroll est ici → la barre d'adresse
+           du navigateur mobile ne réapparaît pas au défilement (comme l'éditeur). */
+        #app-scroll {
+            height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+            padding: 20px 12px 40px; display: flex; flex-direction: column; align-items: center;
+        }
+
+        .header-date {
+            text-align: center; margin-bottom: 24px; cursor: pointer;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+            transition: transform .2s;
+        }
+        .header-date:active { transform: scale(.97); }
+        .current-date { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.5px; }
+        .today-label { color: var(--accent); text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; }
+        .current-date {
+            font-size: 34px; font-weight: 700; margin-top: 6px;
+            text-transform: capitalize; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .current-date::after {
+            content: '⌄'; font-size: 20px; color: var(--text-dim); font-weight: 600;
+            transform: translateY(-3px); transition: transform .3s; display: inline-block;
+        }
+        .header-date.cal-open .current-date::after { transform: translateY(-3px) rotate(180deg); }
+
+        .stage { width: 100%; max-width: 380px; position: relative; min-height: 460px; }
+        .stage > .flip-container, .stage > .calendar-view {
+            transition: opacity .35s cubic-bezier(.4,0,.2,1), transform .35s cubic-bezier(.4,0,.2,1);
+        }
+        .stage:not(.cal-mode) .calendar-view {
+            opacity: 0; transform: translateY(-10px) scale(.98);
+            pointer-events: none; position: absolute; inset: 0;
+        }
+        .stage.cal-mode .flip-container {
+            opacity: 0; transform: translateY(10px) scale(.97);
+            pointer-events: none; position: absolute; inset: 0;
+        }
+        .stage.cal-mode .calendar-view { opacity: 1; transform: none; pointer-events: auto; }
+
+        .flip-container {
+            width: 100%; max-width: 380px; perspective: 1800px; cursor: pointer;
+            will-change: transform; transition: transform 0s, opacity 0s;
+        }
+        .flipper {
+            position: relative; width: 100%;
+            transition: transform .75s cubic-bezier(.4,0,.2,1);
+            transform-style: preserve-3d;
+        }
+        .flip-container.flipped .flipper { transform: rotateY(180deg); }
+        .flip-container.swipe-anim { transition: transform .28s cubic-bezier(.33,1,.68,1), opacity .28s ease; }
+        .flip-container.swipe-out-left  { transform: translateX(-110%); opacity: 0; }
+        .flip-container.swipe-out-right { transform: translateX(110%); opacity: 0; }
+        .flip-container.swipe-in-left   { transform: translateX(110%); opacity: 0; }
+        .flip-container.swipe-in-right  { transform: translateX(-110%); opacity: 0; }
+
+        .session-card {
+            background: var(--card); width: 100%; border-radius: 24px;
+            padding: 18px; box-shadow: 0 24px 48px rgba(0,0,0,.5);
+            border: 1px solid rgba(255,255,255,.06);
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        }
+        .front { position: relative; }
+        .back  { position: absolute; top: 0; left: 0; transform: rotateY(180deg); }
+
+        .goal-info {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--divider);
+        }
+        .goal-text { font-size: 13px; color: var(--text-dim); font-weight: 500; line-height: 1.35; }
+        .goal-text strong { color: white; font-weight: 700; }
+        .goal-val {
+            font-family: "Space Grotesk", Inter, sans-serif;
+            font-size: 26px; font-weight: 700; color: var(--accent);
+            white-space: nowrap;
+        }
+        @keyframes gG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+        .workout-list { display: flex; flex-direction: column; gap: 14px; }
+        /* Circuit : cadre dégradé animé, exercices dans un panneau solide. */
+        .circuit-card { border-radius: 18px; padding: 2px; background: linear-gradient(135deg,#1E3A8A,#8EA6F0,#3D5CC2,#1E3A8A); background-size: 300% 300%; animation: gG 4s ease infinite; }
+        .circuit-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 13px 9px; gap: 8px; }
+        .circuit-name { font-weight: 800; font-size: 14px; color: #fff; }
+        .circuit-meta { font-size: 12px; font-weight: 700; color: #fff; opacity: .9; white-space: nowrap; }
+        .circuit-body { background: var(--card); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .ex-block { border-radius: 16px; padding: 14px; background: #1E211C !important; }
+        .ex-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .ex-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ex-title    { font-size: 16px; font-weight: 600; }
+        .ex-subtitle { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+        /* Lien vidéo « ? » : discret, aligné en haut à droite (niveau du nom). */
+        .vid-link { margin-left: auto; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; border: 1px solid transparent; background: #22251F; color: var(--text-dim); font-size: 13px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: color .15s, border-color .15s, background .15s; -webkit-tap-highlight-color: transparent; }
+        .vid-link:hover, .vid-link:active { color: #fff; border-color: var(--blue); background: rgba(142,166,240,.18); }
+
+        .set-list { display: flex; flex-direction: column; gap: 4px; }
+        .set-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+        .set-row + .set-row { border-top: 1px solid rgba(255,255,255,.04); }
+        .set-info { display: flex; flex-direction: column; min-width: 0; }
+        .set-name  { font-family: "Space Grotesk", Inter, sans-serif; font-size: 16px; font-weight: 600; color: #F3F1EA; }
+        .set-meta  { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
+        .set-weight {
+            font-family: "Space Grotesk", Inter, sans-serif;
+            font-size: 17px; font-weight: 600; padding: 6px 12px; border-radius: 10px;
+            min-width: 64px; text-align: center; font-variant-numeric: tabular-nums;
+            background: rgba(255,255,255,.07);
+        }
+
+        .info-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 6px; margin-top: 4px; }
+        .info-item { display: flex; flex-direction: column; gap: 2px; }
+        .info-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-dim); }
+        .info-val   { font-size: 13px; font-weight: 700; }
+
+        .rest-state { text-align: center; padding: 50px 0 40px; }
+        .rest-icon  { font-size: 52px; margin-bottom: 14px; display: block; }
+        .rest-title { font-size: 26px; font-weight: 800; }
+        .rest-sub   { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+        .next-session { margin-top: 22px; font-size: 13px; color: var(--accent); font-weight: 600; line-height: 1.5; }
+
+        .deload-chip { display: inline-block; background: rgba(255,214,10,.15); color: var(--yellow); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px; letter-spacing: .4px; text-transform: uppercase; margin-left: 6px; vertical-align: middle; }
+        .cycle-chip  { display: inline-block; background: rgba(110,195,240,.12); color: #6EC3F0; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
+
+        .calendar-view { width: 100%; }
+        .month-selector { display: flex; gap: 8px; overflow-x: auto; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 2px 14px; margin-bottom: 6px; scroll-snap-type: x mandatory; }
+        .month-selector::-webkit-scrollbar { display: none; }
+        .month-pill { flex-shrink: 0; padding: 8px 16px; background: var(--card); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-soft); cursor: pointer; border: 1px solid rgba(255,255,255,.04); transition: all .25s; scroll-snap-align: center; white-space: nowrap; text-transform: capitalize; }
+        .month-pill:active { transform: scale(.95); }
+        .month-pill.active { background: white; color: black; border-color: white; font-weight: 700; }
+        .months-scroll { max-height: 70vh; overflow-y: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; scrollbar-width: none; padding: 0 2px 40px; }
+        .months-scroll::-webkit-scrollbar { display: none; }
+        .month-block  { margin-bottom: 28px; }
+        .month-title  { font-size: 22px; font-weight: 800; margin: 4px 4px 14px; text-transform: capitalize; letter-spacing: -.3px; }
+        .month-title .year-tag { color: var(--text-dim); font-weight: 600; font-size: 18px; margin-left: 8px; }
+        .weekday-row  { display: grid; grid-template-columns: repeat(7,1fr); margin: 0 0 8px; }
+        .weekday-cell { text-align: center; font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+        .day-grid     { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+        .day-cell { aspect-ratio: 1/1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; cursor: pointer; transition: background .2s, transform .15s; }
+        .day-cell.empty { cursor: default; pointer-events: none; }
+        .day-cell:active:not(.empty) { transform: scale(.92); }
+        .day-num { font-size: 16px; font-weight: 600; color: white; line-height: 1; }
+        .day-cell.empty .day-num   { visibility: hidden; }
+        .day-cell.rest .day-num    { color: var(--text-dim); font-weight: 500; }
+        .day-cell.today            { background: rgba(255,255,255,.08); }
+        .day-cell.today .day-num   { color: var(--accent); font-weight: 800; }
+        .day-cell.selected:not(.today) { background: rgba(142,166,240,.15); }
+        .day-cell.selected:not(.today) .day-num { color: var(--blue); font-weight: 800; }
+        .day-cell.out-of-range     { opacity: .25; pointer-events: none; }
+        .day-cell.past .day-num    { color: var(--text-soft); opacity: .6; }
+        .day-cell.deload           { background: rgba(255,214,10,.06); }
+        .day-dots { display: flex; gap: 2px; margin-top: 4px; min-height: 5px; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 36px; }
+        .day-dot  { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+        .day-cell.rest .day-dots { visibility: hidden; }
+        
+        .flip-hint { margin-top: 20px; font-size: 12px; font-weight: 600; color: var(--text-dim); letter-spacing: 1.2px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .flip-hint svg { flex-shrink: 0; }
+        .exo-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; position: relative; top: -1px; }
+        .flip-hint .arrow { display: inline-block; animation: pa 2s ease-in-out infinite; }
+        @keyframes pa { 0%,100%{opacity:.4;transform:translateX(0)} 50%{opacity:1;transform:translateX(3px)} }
+
+        /* ── VERSO : STATS DE PROGRESSION ─────────────────────────── */
+        .stats-title { font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
+        .stats-sub   { font-size: 12px; color: var(--text-dim); margin: 3px 0 14px; }
+        .stat-readout { display: block; margin-top: 5px; font-size: 12.5px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+        .chart-dot { transition: r .1s; }
+        .chart-dot.sel { stroke: #fff; stroke-width: 2.5; r: 5; }
+        .exo-chips   { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .exo-chip    { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--card-soft); color: var(--text-soft); border: 1px solid rgba(255,255,255,.06); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .exo-chip:active { transform: scale(.95); }
+        .exo-chip.active { background: #fff; color: #0B0C0A; border-color: #fff; font-weight: 700; }
+        .stat-tiles  { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 14px; }
+        .stat-tile   { background: var(--card-soft); border-radius: 14px; padding: 11px 6px 10px; text-align: center; }
+        .stat-tile .lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--text-dim); }
+        .stat-tile .val { font-size: 19px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+        .stat-tile .val .u { font-size: 11px; color: var(--text-dim); font-weight: 600; }
+        .stat-tile .pct { font-size: 10px; color: var(--text-dim); margin-top: 1px; }
+        .prog-chart  { width: 100%; display: block; }
+        .chart-legend { display: flex; gap: 18px; justify-content: center; margin-top: 12px; font-size: 11px; color: var(--text-dim); }
+        .chart-legend .k { display: inline-flex; align-items: center; gap: 6px; }
+        .chart-legend .dash { width: 18px; height: 3px; border-radius: 2px; }
+        .stats-empty { text-align: center; padding: 40px 8px; color: var(--text-dim); font-size: 13px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+<div id="app-scroll">
+<br><br>
+<div class="header-date" id="headerDate">
+    <div class="today-label" id="day-label">Aujourd'hui</div>
+    <div class="current-date" id="display-date">--/--</div>
+</div>
+
+<div id="stage" class="stage">
+    <div id="flipContainer" class="flip-container">
+        <div class="flipper">
+            <div id="app" class="session-card front"></div>
+            <div id="appBack" class="session-card back"></div>
+        </div>
+    </div>
+    <div id="calendarView" class="calendar-view">
+        <div id="monthSelector" class="month-selector"></div>
+        <div id="monthsScroll" class="months-scroll"></div>
+    </div>
+</div>
+
+<div class="flip-hint" id="flipHint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8EA6F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 L9 19 L9 13 L15 13 L15 7 L21 7"/></svg>Touche pour voir ta progression</div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+//  CONSTANTES
+// ════════════════════════════════════════════
+const DAYS_FR = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const MONTHS_SHORT = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+const WEEKDAYS_SHORT = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+// ════════════════════════════════════════════
+//  ÉTAT
+// ════════════════════════════════════════════
+let programRecto = null;
+let selectedDate = startOfDay(new Date());
+let statsExoId = null; // exercice sélectionné pour le graphe de progression (verso)
+let urlFileMode = false; // programme chargé via ?file= : on n'écrase pas avec la synchro live
+
+// ════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════
+function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+function isSameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function getDateBounds() { const t = startOfDay(new Date()); return { minDate: new Date(t.getFullYear(), t.getMonth() - 1, 1), maxDate: new Date(t.getFullYear(), t.getMonth() + 13, 0) }; }
+function fmtPace(min, sec) { return `${min}:${String(sec).padStart(2, '0')}/km`; }
+function fmtTime(s) { if (!s) return '—'; return s >= 60 ? `${Math.floor(s / 60)}min${s % 60 ? String(s % 60).padStart(2, '0') : ''}` : `${s}s`; }
+function fmtDur(m) { if (!m) return '—'; return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` : `${m}min`; }
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+function itemColor(item) {
+    if (item.color) return item.color;
+    const fallbacks = { run: '#30d158', hyrox: '#ff453a', cardio: '#ff9f0a', muscu: '#0a84ff' };
+    return fallbacks[item.cardType] || '#0a84ff';
+}
+// Icône dessinée (trait couleur du groupe) à la place des emojis.
+const ICONS = {
+    muscu:  '<line x1="3" y1="12" x2="21" y2="12"/><line x1="6" y1="8" x2="6" y2="16"/><line x1="18" y1="8" x2="18" y2="16"/>',
+    run:    '<polyline points="5 7 10 12 5 17"/><polyline points="13 7 18 12 13 17"/>',
+    hyrox:  '<polyline points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>',
+    cardio: '<polyline points="2 12 6 12 9 5 15 19 18 12 22 12"/>'
+};
+function itemIcon(item) {
+    return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[item.cardType] || ICONS.muscu}</svg>`;
+}
+function itemEmoji(item) {
+    if (item.emoji) return item.emoji;
+    const fb = { run: '🏃', hyrox: '⚡', cardio: '🚴', muscu: '🏋️' };
+    return fb[item.cardType] || '🏋️';
+}
+
+// ════════════════════════════════════════════
+//  CHARGEMENT - Lit les données partagées depuis localStorage
+// ════════════════════════════════════════════
+function normalizeProgram(prog) {
+    return {
+        programName: prog.programName || 'Mon programme',
+        startDate: prog.startDate,
+        weeks: (prog.weeks || []).map(week => ({ week: week.week, deload: week.deload, days: week.days })),
+        maxTargets: prog.maxTargets || {},
+        progressionConfig: prog.progressionConfig || {}
+    };
+}
+
+function loadPrograms() {
+    document.getElementById('app').innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--text-dim);font-size:14px">Chargement…</div>';
+
+    // Paramètre URL : ?file=xxx.json  (aussi ?prog= / ?json=) → charge ce fichier.
+    const params = new URLSearchParams(location.search);
+    const fileParam = params.get('file') || params.get('prog') || params.get('json');
+    if (fileParam) {
+        urlFileMode = true;
+        let f = fileParam.trim();
+        if (!/\.json$/i.test(f)) f += '.json';
+        fetch(encodeURI(f))
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(data => { programRecto = normalizeProgram(data); render(); buildCalendar(); })
+            .catch(() => {
+                document.getElementById('app').innerHTML = `<div style="text-align:center;padding:40px 0"><div style="font-size:40px;margin-bottom:12px">⚠️</div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Fichier introuvable</div><div style="font-size:12px;color:var(--text-dim)">${f}</div></div>`;
+            });
+        return;
+    }
+
+    const sharedProgram = localStorage.getItem('benchmaster_client_program');
+    if (sharedProgram) {
+        try {
+            const prog = JSON.parse(sharedProgram);
+            programRecto = {
+                programName: prog.programName || 'Mon programme',
+                startDate: prog.startDate,
+                weeks: prog.weeks.map(week => ({
+                    week: week.week,
+                    deload: week.deload,
+                    days: week.days
+                })),
+                maxTargets: prog.maxTargets || {},
+                progressionConfig: prog.progressionConfig || {}
+            };
+            console.log('Programme chargé depuis le tableau principal', programRecto);
+        } catch(e) { console.error('Erreur chargement programme partagé', e); programRecto = null; }
+    }
+    
+    if (!programRecto) {
+        try {
+            fetch('test.json')
+                .then(r => r.ok ? r.json() : null)
+                .then(data => { if (data) { programRecto = data; render(); buildCalendar(); } })
+                .catch(() => {});
+        } catch(e) {}
+    }
+    
+    if (!programRecto) {
+        document.getElementById('app').innerHTML = '<div style="text-align:center;padding:40px 0"><div style="font-size:40px;margin-bottom:12px">📂</div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Aucun programme</div><div style="font-size:12px;color:var(--text-dim)">Créez un programme dans l\'éditeur puis cliquez sur 👁️</div></div>';
+        return;
+    }
+    
+    render();
+    buildCalendar();
+}
+
+// ════════════════════════════════════════════
+//  LOGIQUE PROGRAMME
+// ════════════════════════════════════════════
+function getWorkoutData(prog, date) {
+    if (!prog?.weeks?.length || !prog.startDate) return null;
+    
+    const [sy, sm, sd] = prog.startDate.split('T')[0].split('-').map(Number);
+    const diffDays = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(sy, sm - 1, sd)) / 86400000);
+    if (diffDays < 0) return null;
+
+    // Un « bloc » (cycle) = un passage complet du programme (weeks.length semaines).
+    // La semaine avance chaque 7 jours, le cycle chaque weeks.length semaines.
+    const weekOffset = Math.floor(diffDays / 7);
+    const weekIndex = weekOffset % prog.weeks.length;
+    const cycleIndex = Math.floor(weekOffset / prog.weeks.length);
+    const weekData = prog.weeks[weekIndex];
+    if (!weekData) return null;
+    
+    const dayName = DAYS_FR[date.getDay()];
+    const rawItems = (weekData.days?.[dayName]) || [];
+    
+    const blocks = rawItems.map(item => applyProgression(item, prog, cycleIndex)).filter(Boolean);
+    
+    return {
+        week: weekData.week,
+        cycleIndex: cycleIndex,
+        isDeload: !!weekData.deload,
+        blocks: blocks,
+        dayName: dayName
+    };
+}
+
+function applyProgression(item, prog, cycleIndex) {
+    if (item.cardType === 'box') return { ...item, items: (item.items || []).map(i => applyProgression(i, prog, cycleIndex)) };
+    if (item.cardType !== 'muscu') return item;
+    const cfg = prog.progressionConfig?.[item.id] || { type: 'none' };
+    if (cfg.type === 'none' || cycleIndex <= 0) return item;
+    const sets = item.sets || [];
+
+    // Séries en % du 1RM (mode Force) : le MAX grandit selon la progression,
+    // puis chaque série est recalculée = % du max courant — comme index
+    // (le % s'applique au max grandi, pas un +kg à plat sur chaque série).
+    const maxT = prog.maxTargets?.[item.id];
+    if (maxT > 0 && sets.some(s => s.pct != null)) {
+        const grownMax = maxT + computeProg(cfg, cycleIndex, 2.5);
+        return { ...item, sets: sets.map(s => s.pct != null
+            ? { ...s, weight: Math.ceil((grownMax * s.pct / 100) / 2.5) * 2.5 }
+            : s) };
+    }
+
+    // Charges absolues (ex. rowing) : on ajoute le delta à chaque série.
+    const base = Math.max(0, ...sets.map(s => s.weight || 0));
+    const eff = cfg.type === 'asymptotic' ? { ...cfg, current: base } : cfg;
+    const delta = computeProg(eff, cycleIndex, 1.25);
+    if (!delta) return item;
+    return { ...item, sets: sets.map(s => ({
+        ...s,
+        weight: s.weight != null ? Math.round((s.weight + delta) * 100) / 100 : s.weight
+    })) };
+}
+
+function computeProg(cfg, idx, step) {
+    const s = step || 1;
+    const rnd = v => Math.round(v / s) * s;
+    if (!cfg || cfg.type === 'none') return 0;
+    if (cfg.type === 'linear') return rnd(idx * (cfg.increment || s));
+    if (cfg.type === 'logarithmic') return rnd((cfg.amplitude || 5) * Math.log(1 + (cfg.speed || 0.5) * idx));
+    if (cfg.type === 'asymptotic') {
+        const t = cfg.target || 0;
+        const c = cfg.current || 0;
+        const sp = cfg.speed || 0.15;
+        return rnd(t - (t - c) * Math.exp(-sp * idx) - c);
+    }
+    return 0;
+}
+
+function getDayColors(prog, date) {
+    const data = getWorkoutData(prog, date);
+    if (!data?.blocks?.length) return [];
+    const seen = new Set();
+    const cols = [];
+    // Les circuits (box) sont INVISIBLES dans le calendrier : on ne prend que la
+    // couleur de leurs exercices (pastilles), pas celle de la box.
+    const addColorsOf = b => {
+        if (!b) return;
+        if (b.cardType === 'box') { (b.items || []).forEach(addColorsOf); return; }
+        const c = itemColor(b);
+        if (!seen.has(c)) { seen.add(c); cols.push(c); }
+    };
+    data.blocks.forEach(addColorsOf);
+    return cols;
+}
+
+// ════════════════════════════════════════════
+//  RENDU HTML
+// ════════════════════════════════════════════
+// Vidéos des exercices, lues depuis bibliotheque.json (id -> URL). Ainsi, éditer
+// bibliotheque.json met à jour les liens partout, sans ré-exporter les programmes.
+let videoMap = {};
+function videoLinkHTML(b) {
+    const id = b.id || b.runId || b.hyroxId || b.cardioId;
+    const v = id && videoMap[id];
+    if (!v) return '';
+    const href = /^https?:\/\//.test(v) ? v : 'https://' + v;
+    return `<a class="vid-link no-flip" href="${href}" target="_blank" rel="noopener" title="Voir la vidéo de l'exercice" onclick="event.stopPropagation()">?</a>`;
+}
+
+function blockHTML(block) {
+    if (!block) return '';
+    const col = itemColor(block);
+    const em = itemIcon(block);
+    const bg = col + '10';
+    const iconBg = col + '22';
+    
+    if (block.cardType === 'box') return boxHTML(block);
+    if (block.cardType === 'muscu') return muscuHTML(block, col, em, bg, iconBg);
+    if (block.cardType === 'run') return runHTML(block, col, em, bg, iconBg);
+    if (block.cardType === 'hyrox') return hyroxHTML(block, col, em, bg, iconBg);
+    if (block.cardType === 'cardio') return cardioHTML(block, col, em, bg, iconBg);
+    return '';
+}
+
+// Circuit : cadre dégradé animé (comme le compteur d'exos), exercices à l'intérieur.
+function boxHTML(box) {
+    const rounds = box.rounds || 1;
+    const restStr = box.restSec > 0 ? ` · repos ${fmtTime(box.restSec)}` : '';
+    const inner = (box.items || []).map(blockHTML).join('');
+    return `<div class="circuit-card">
+        <div class="circuit-head">
+            <span class="circuit-name">🔁 ${box.name || 'Circuit'}</span>
+            <span class="circuit-meta">×${rounds}${restStr}</span>
+        </div>
+        <div class="circuit-body">${inner || '<div style="color:var(--text-dim);font-size:12px;text-align:center;padding:6px">Circuit vide</div>'}</div>
+    </div>`;
+}
+
+function muscuHTML(b, col, em, bg, iconBg) {
+    const sets = b.sets || [];
+    const isSec = b.unit === 'sec'; // exercice au temps (gainage, planche…) : reps = secondes
+    const fmtW = w => `${Math.round(w * 4) / 4} kg`;
+    const restOf = s => (s.restMin || 0) * 60 + (s.restSec || 0);
+    const amt = r => isSec ? `${r} s` : `${r} reps`;
+
+    // Repos : jamais affiché si 0 ; une seule fois si tous égaux ; par série s'ils diffèrent.
+    const rests = sets.map(restOf);
+    const anyRest = rests.some(r => r > 0);
+    const restsEqual = rests.every(r => r === rests[0]);
+    const commonRest = anyRest && restsEqual ? `Repos ${fmtTime(rests[0])}` : '';
+
+    // Affichage compact quand toutes les séries ont même charge, technique ET repos.
+    const w0 = sets[0]?.weight;
+    const t0 = sets[0]?.tech || sets[0]?.technique || 'Normal';
+    const uniform = sets.length >= 3 && (isSec || w0 > 0) && restsEqual
+        && sets.every(s => (s.weight || 0) === (w0 || 0))
+        && sets.every(s => (s.tech || s.technique || 'Normal') === t0);
+
+    let rows;
+    if (uniform) {
+        const reps = sets.map(s => s.reps || 0);
+        const peak = Math.max(...reps), first = reps[0], last = reps[reps.length - 1];
+        const allEq = reps.every(r => r === first);
+        const uSfx = isSec ? ' s' : ' reps';
+        let desc;
+        if (allEq) desc = `${sets.length} × ${first}${uSfx}`;
+        else {
+            const seq = first === peak ? `${peak}→${last}` : last === peak ? `${first}→${peak}` : `${first}→${peak}→${last}`;
+            let step = 0;
+            for (let k = 1; k < reps.length; k++) { const d = Math.abs(reps[k] - reps[k - 1]); if (d > 0) step = step ? Math.min(step, d) : d; }
+            desc = `${seq}${uSfx} · pas ${step || 1}`;
+        }
+        // Colonne de droite : charge (kg) — ou lest si exercice au temps, rien si poids du corps.
+        const right = isSec ? (w0 > 0 ? `+${fmtW(w0)}` : '') : fmtW(w0);
+        rows = `<div class="set-row">
+            <div class="set-info">
+                <span class="set-name">${desc}</span>
+                ${t0 && t0 !== 'Normal' ? `<span class="set-meta">${t0}</span>` : ''}
+            </div>
+            <div class="set-weight" style="color:${col};background:${col}22">${right}</div>
+        </div>`;
+    } else {
+        rows = sets.map(s => {
+            const technique = s.tech || s.technique || 'Normal';
+            const r = restOf(s);
+            const restMeta = (!restsEqual && r > 0) ? `repos ${fmtTime(r)}` : '';
+            let right, metaParts = [];
+            if (isSec) {
+                // Durée mise en avant ; le poids n'apparaît que si lesté.
+                right = `${s.reps || 0} s`;
+                if (s.weight > 0) metaParts.push(`+${fmtW(s.weight)}`);
+            } else {
+                if (s.weight !== undefined && s.weight !== null && s.weight > 0) right = fmtW(s.weight);
+                else if (s.pct) right = `${s.pct}%`;
+                else right = '—';
+                if (s.reps) metaParts.push(amt(s.reps));
+            }
+            if (restMeta) metaParts.push(restMeta);
+            const meta = metaParts.join(' · ');
+            return `<div class="set-row">
+                <div class="set-info">
+                    <span class="set-name">${technique}</span>
+                    ${meta ? `<span class="set-meta">${meta}</span>` : ''}
+                </div>
+                <div class="set-weight" style="color:${col};background:${col}22">${right}</div>
+            </div>`;
+        }).join('');
+    }
+
+    const modeBadge = b.trainingMode && b.trainingMode !== 'normal' ? cap(b.trainingMode) + ' · ' : '';
+    const setCount = sets.length;
+    return `<div class="ex-block" style="background:${bg}">
+        <div class="ex-header">
+            <div class="ex-icon" style="background:${iconBg};color:${col}">${em}</div>
+            <div>
+                <div class="ex-title">${b.name || 'Exercice'}</div>
+                <div class="ex-subtitle">${modeBadge}${setCount} série${setCount > 1 ? 's' : ''}${commonRest ? ` · ${commonRest}` : ''}</div>
+            </div>
+            ${videoLinkHTML(b)}
+        </div>
+        <div class="set-list">${rows || '<div class="set-row"><div class="set-info"><span class="set-name">Aucune série</span></div></div>'}</div>
+    </div>`;
+}
+
+function runHTML(b, col, em, bg, iconBg) {
+    const d = b.runData || {};
+    let body = '';
+    if (d.type === 'course') {
+        body = `<div class="info-grid">
+            <div class="info-item"><span class="info-label">Distance</span><span class="info-val" style="color:${col}">${d.distance ? d.distance + ' km' : '—'}</span></div>
+            <div class="info-item"><span class="info-label">Allure</span><span class="info-val">${d.paceMin != null ? fmtPace(d.paceMin, d.paceSec || 0) : '—'}</span></div>
+            <div class="info-item"><span class="info-label">Durée</span><span class="info-val">${d.duration ? fmtDur(d.duration) : '—'}</span></div>
+            ${d.zone ? `<div class="info-item"><span class="info-label">Zone</span><span class="info-val">${d.zone}</span></div>` : ''}
+        </div>`;
+    } else if (d.type === 'fractionne') {
+        const effort = d.distMode === 'distance' ? `${d.blocs}×${d.effortDist}m` : `${d.blocs}×${fmtTime(d.effortSec)}`;
+        body = `<div class="info-grid">
+            <div class="info-item"><span class="info-label">Structure</span><span class="info-val" style="color:${col}">${effort}</span></div>
+            <div class="info-item"><span class="info-label">Allure</span><span class="info-val">${d.effortPaceMin != null ? fmtPace(d.effortPaceMin, d.effortPaceSec || 0) : '—'}</span></div>
+            <div class="info-item"><span class="info-label">Récup</span><span class="info-val">${fmtTime(d.recupSec)}</span></div>
+            <div class="info-item"><span class="info-label">Zone</span><span class="info-val">${d.zone || '—'}</span></div>
+        </div>`;
+    }
+    const notes = d.notes ? `<div style="margin-top:8px;font-size:11px;color:var(--text-dim);font-style:italic">${d.notes}</div>` : '';
+    return `<div class="ex-block" style="background:${bg}">
+        <div class="ex-header">
+            <div class="ex-icon" style="background:${iconBg};color:${col}">${em}</div>
+            <div><div class="ex-title">${b.name}</div><div class="ex-subtitle">${d.zone || 'Course'}</div></div>
+            ${videoLinkHTML(b)}
+        </div>${body}${notes}
+    </div>`;
+}
+
+function hyroxHTML(b, col, em, bg, iconBg) {
+    const d = b.hyroxData || {};
+    const parts = [];
+    if (d.distance) parts.push(`${d.distance} m`);
+    if (d.weight) parts.push(`${d.weight} kg`);
+    if (d.reps) parts.push(`${d.reps} reps`);
+    if (d.targetMin != null) parts.push(`⏱ ${d.targetMin}:${String(d.targetSec || 0).padStart(2, '0')}`);
+    return `<div class="ex-block" style="background:${bg}">
+        <div class="ex-header">
+            <div class="ex-icon" style="background:${iconBg};color:${col}">${em}</div>
+            <div><div class="ex-title">${b.name}</div><div class="ex-subtitle">${parts.join(' · ') || '—'}</div></div>
+            ${videoLinkHTML(b)}
+        </div>
+        ${d.notes ? `<div style="font-size:11px;color:var(--text-dim);font-style:italic;margin-top:4px">${d.notes}</div>` : ''}
+    </div>`;
+}
+
+function cardioHTML(b, col, em, bg, iconBg) {
+    const d = b.cardioData || {};
+    const parts = [];
+    if (d.duration) parts.push(`${d.duration} min`);
+    if (d.distance) parts.push(`${d.distance} m`);
+    if (d.reps) parts.push(`${d.reps} reps`);
+    if (d.weight) parts.push(`${d.weight} kg`);
+    if (d.resistance) parts.push(`Rés. ${d.resistance}`);
+    return `<div class="ex-block" style="background:${bg}">
+        <div class="ex-header">
+            <div class="ex-icon" style="background:${iconBg};color:${col}">${em}</div>
+            <div><div class="ex-title">${b.name}</div><div class="ex-subtitle">${parts.join(' · ') || '—'}</div></div>
+            ${videoLinkHTML(b)}
+        </div>
+        ${d.notes ? `<div style="font-size:11px;color:var(--text-dim);font-style:italic;margin-top:4px">${d.notes}</div>` : ''}
+    </div>`;
+}
+
+// ════════════════════════════════════════════
+//  RENDU CARTE
+// ════════════════════════════════════════════
+function cardHTML(prog, isVerso) {
+    if (!prog) {
+        return `<div style="text-align:center;padding:40px 0">
+            <div style="font-size:40px;margin-bottom:12px">📂</div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px">Aucun programme</div>
+            <div style="font-size:12px;color:var(--text-dim)">Créez un programme dans l'éditeur</div>
+        </div>`;
+    }
+    const data = getWorkoutData(prog, selectedDate);
+    if (!data) {
+        return `<div class="rest-state">
+            <span class="rest-icon">📅</span>
+            <div class="rest-title" style="font-size:18px">Avant le début</div>
+            <div class="rest-sub">Début le ${prog.startDate ? new Date(prog.startDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</div>
+        </div>`;
+    }
+    if (!data.blocks.length) {
+        return `<div class="rest-state">
+            <span class="rest-icon">🧘‍♂️</span>
+            <div class="rest-title">Repos</div>
+            <div class="rest-sub">Récupération active</div>
+        </div>`;
+    }
+    const deloadChip = data.isDeload ? '<span class="deload-chip">Deload</span>' : '';
+    const cycleChip = data.cycleIndex > 0 ? `<span class="cycle-chip">Cycle ${data.cycleIndex + 1}</span>` : '';
+    return `<div class="goal-info">
+        <div class="goal-text">
+            <div>Semaine <strong>${data.week}</strong>${deloadChip}${cycleChip}</div>
+            <div style="margin-top:2px">${prog.programName || 'Objectif du cycle'}</div>
+        </div>
+        <div class="goal-val">${data.blocks.length} ex.</div>
+    </div>
+    <div class="workout-list">${data.blocks.map(blockHTML).join('')}</div>`;
+}
+
+// ════════════════════════════════════════════
+//  RENDER PRINCIPAL
+// ════════════════════════════════════════════
+function render() {
+    const today = startOfDay(new Date());
+    const diff = Math.round((selectedDate - today) / 86400000);
+    document.getElementById('day-label').textContent = diff === 0 ? "Aujourd'hui" : diff === 1 ? "Demain" : diff === -1 ? "Hier" : selectedDate.toLocaleDateString('fr-FR', { weekday: 'long' });
+    document.getElementById('display-date').textContent = selectedDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    document.getElementById('app').innerHTML = cardHTML(programRecto, false);
+    renderVerso();
+}
+
+// ════════════════════════════════════════════
+//  VERSO : STATS DE PROGRESSION
+//  Bleu = progression réalisée (blocs passés + actuel)
+//  Violet = projection (le prochain bloc, +1 d'avance)
+//  Un « bloc » = un cycle complet du programme (weeks.length semaines) ;
+//  la progression par bloc suit progressionConfig via computeProg().
+// ════════════════════════════════════════════
+const PROG_STEP = 1.25;
+
+// Bloc (cycle) contenant une date donnée.
+function blockIndexOfDate(date) {
+    const prog = programRecto;
+    if (!prog?.startDate || !prog.weeks?.length) return 0;
+    const [sy, sm, sd] = prog.startDate.split('T')[0].split('-').map(Number);
+    const diffDays = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(sy, sm - 1, sd)) / 86400000);
+    if (diffDays < 0) return 0;
+    return Math.floor(Math.floor(diffDays / 7) / prog.weeks.length);
+}
+
+// Exercices de muscu (chargés) programmés le jour sélectionné.
+function dayExercises(prog, date) {
+    if (!prog?.startDate || !prog.weeks?.length) return [];
+    const [sy, sm, sd] = prog.startDate.split('T')[0].split('-').map(Number);
+    const diffDays = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(sy, sm - 1, sd)) / 86400000);
+    if (diffDays < 0) return [];
+    const weekIndex = Math.floor(diffDays / 7) % prog.weeks.length;
+    const dayName = DAYS_FR[date.getDay()];
+    const raw = prog.weeks[weekIndex]?.days?.[dayName] || [];
+    // Aplatit les circuits (box) pour inclure leurs exercices dans les stats.
+    const flat = raw.flatMap(it => it && it.cardType === 'box' ? (it.items || []) : [it]).filter(Boolean);
+    return flat
+        .filter(it => it.cardType === 'muscu' && (it.sets || []).some(s => (s.weight || 0) > 0))
+        .map(it => {
+            const sets = it.sets || [];
+            const topPct = Math.max(0, ...sets.map(s => s.pct || 0));
+            const topWeight = Math.max(0, ...sets.map(s => s.weight || 0));
+            const maxT = prog.maxTargets?.[it.id] || 0;
+            return {
+                id: it.id, name: it.name || 'Exercice', color: itemColor(it),
+                nSets: sets.length, topPct, topWeight, maxT,
+                cfg: prog.progressionConfig?.[it.id] || { type: 'none' },
+                isForce: maxT > 0 && topPct > 0
+            };
+        });
+}
+
+const round25 = v => Math.round(v * 4) / 4;
+
+// Objectif de max du bloc i (force) : le 1RM grandit selon la progression.
+function blockMax(exo, i) { return round25(exo.maxT + computeProg(exo.cfg, i, 2.5)); }
+
+// Charge de la série la plus lourde au bloc i (ce qu'on soulève ce jour-là).
+function exoWeightAtBlock(exo, i) {
+    if (exo.isForce) return Math.ceil((blockMax(exo, i) * exo.topPct / 100) / 2.5) * 2.5;
+    const cfg = exo.cfg?.type === 'asymptotic' ? { ...exo.cfg, current: exo.topWeight } : exo.cfg;
+    return round25(exo.topWeight + computeProg(cfg, i, PROG_STEP));
+}
+
+// Date de la séance de cet exo dans le bloc i (même jour de semaine que le jour affiché).
+function blockDate(i, cur) {
+    const d = new Date(selectedDate);
+    d.setDate(d.getDate() + (i - cur) * programRecto.weeks.length * 7);
+    return d;
+}
+
+let statsSelBlock = null; // bloc sélectionné sur le graphe (pour le readout sous le nom)
+
+function renderVerso() {
+    const back = document.getElementById('appBack');
+    if (!back) return;
+    if (!programRecto) { back.innerHTML = `<div class="stats-title">Progression</div><div class="stats-empty">Aucun programme chargé.</div>`; return; }
+
+    const exos = dayExercises(programRecto, selectedDate);
+    if (!exos.length) {
+        back.innerHTML = `<div class="stats-title">Progression</div><div class="stats-empty">Pas d'exercice de force ce jour.<br>Le verso affiche les stats des exercices du jour sélectionné.</div>`;
+        return;
+    }
+    if (!statsExoId || !exos.find(e => e.id === statsExoId)) statsExoId = exos[0].id;
+    const exo = exos.find(e => e.id === statsExoId);
+    const cur = blockIndexOfDate(selectedDate);
+    statsSelBlock = cur;
+
+    const chips = exos.map(e =>
+        `<button class="exo-chip no-flip ${e.id === statsExoId ? 'active' : ''}" data-exo="${e.id}"><span class="exo-dot" style="background:${e.color}"></span>${e.name}</button>`
+    ).join('');
+
+    // Tuiles : pour la FORCE → objectif du bloc (1RM visé) · charge top · séries.
+    //          sinon (charge absolue) → charge actuelle · +1 bloc · séries.
+    let tiles;
+    if (exo.isForce) {
+        tiles = `<div class="stat-tiles">
+            <div class="stat-tile"><div class="lbl">Objectif bloc</div><div class="val" style="color:#6EC3F0">${blockMax(exo, cur)}<span class="u"> kg</span></div><div class="pct">1RM visé</div></div>
+            <div class="stat-tile"><div class="lbl">Charge top</div><div class="val" style="color:#bf5af2">${exoWeightAtBlock(exo, cur)}<span class="u"> kg</span></div><div class="pct">${exo.topPct}%</div></div>
+            <div class="stat-tile"><div class="lbl">Séries</div><div class="val">${exo.nSets}</div></div>
+        </div>`;
+    } else {
+        tiles = `<div class="stat-tiles">
+            <div class="stat-tile"><div class="lbl">Charge</div><div class="val" style="color:#6EC3F0">${exoWeightAtBlock(exo, cur)}<span class="u"> kg</span></div></div>
+            <div class="stat-tile"><div class="lbl">+1 bloc</div><div class="val" style="color:#bf5af2">${exoWeightAtBlock(exo, cur + 1)}<span class="u"> kg</span></div></div>
+            <div class="stat-tile"><div class="lbl">Séries</div><div class="val">${exo.nSets}</div></div>
+        </div>`;
+    }
+
+    back.innerHTML = `
+        <div class="stats-title">Progression</div>
+        <div class="stats-sub"><span class="exo-dot" style="background:${exo.color}"></span><strong style="color:var(--text-soft)">${exo.name}</strong>
+            <span class="stat-readout" id="stat-readout"></span>
+        </div>
+        <div class="exo-chips">${chips}</div>
+        ${tiles}
+        ${buildProgChart(exo, cur)}
+        <div class="chart-legend">
+            <span class="k"><span class="dash" style="background:#6EC3F0"></span>Réalisé</span>
+            <span class="k"><span class="dash" style="background:#bf5af2"></span>Projection</span>
+        </div>`;
+
+    updateReadout(exo, cur, cur);
+
+    // Sélection d'exercice — stopPropagation pour NE PAS retourner la carte.
+    back.querySelectorAll('.exo-chip').forEach(ch => {
+        ch.addEventListener('click', e => { e.stopPropagation(); statsExoId = ch.dataset.exo; renderVerso(); });
+    });
+    // Navigation sur le graphe : tap sur un point → date + charge sous le nom.
+    back.querySelectorAll('.chart-hit').forEach(h => {
+        h.addEventListener('click', e => {
+            e.stopPropagation();
+            const i = +h.dataset.block;
+            statsSelBlock = i;
+            updateReadout(exo, i, cur);
+            back.querySelectorAll('.chart-dot').forEach(d => d.classList.toggle('sel', +d.dataset.block === i));
+        });
+    });
+}
+
+// Affiche « Bloc N · date — charge » sous le nom de l'exercice.
+function updateReadout(exo, i, cur) {
+    const el = document.getElementById('stat-readout');
+    if (!el) return;
+    const d = blockDate(i, cur);
+    const dateStr = d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' });
+    const w = exoWeightAtBlock(exo, i);
+    el.innerHTML = `Bloc ${i + 1} · ${dateStr} — <strong style="color:${i > cur ? '#bf5af2' : '#6EC3F0'}">${w} kg</strong>`;
+}
+
+// Graphe SVG de la CHARGE par bloc : ligne bleue (passé → actuel) + violette
+// (projection). Points cliquables (classe .chart-hit) pour naviguer.
+function buildProgChart(exo, cur) {
+    const PAST = 6, FUTURE = 3;
+    const start = Math.max(0, cur - PAST), end = cur + FUTURE;
+    const blocks = [];
+    for (let i = start; i <= end; i++) blocks.push({ i, w: exoWeightAtBlock(exo, i) });
+
+    const W = 340, H = 176, padL = 36, padR = 14, padT = 20, padB = 24;
+    const span = Math.max(1, end - start);
+    const xs = i => padL + (W - padL - padR) * ((i - start) / span);
+    const ws = blocks.map(b => b.w);
+    let dmin = Math.min(...ws), dmax = Math.max(...ws), ymin, ymax;
+    if (dmin === dmax) { ymin = dmin - 5; ymax = dmax + 5; }
+    else { const yp = (dmax - dmin) * 0.18; ymin = dmin - yp; ymax = dmax + yp; }
+    const ys = w => padT + (H - padT - padB) * (1 - (w - ymin) / (ymax - ymin));
+    const P = b => `${xs(b.i).toFixed(1)},${ys(b.w).toFixed(1)}`;
+
+    const bluePts = blocks.filter(b => b.i <= cur).map(P).join(' ');
+    const purpPts = blocks.filter(b => b.i >= cur).map(P).join(' ');
+
+    const grid = [dmax, dmin].map(v =>
+        `<line x1="${padL}" y1="${ys(v).toFixed(1)}" x2="${W - padR}" y2="${ys(v).toFixed(1)}" stroke="rgba(255,255,255,.06)"/>`
+        + `<text x="${padL - 5}" y="${(ys(v) + 3).toFixed(1)}" fill="#A3A597" font-size="9" text-anchor="end">${v}</text>`
+    ).join('');
+
+    const divX = xs(cur).toFixed(1);
+    const divider = `<line x1="${divX}" y1="${padT}" x2="${divX}" y2="${H - padB}" stroke="rgba(255,255,255,.10)" stroke-dasharray="3 3"/>`;
+
+    let dots = '', hits = '';
+    blocks.forEach(b => {
+        const isCur = b.i === cur;
+        const c = b.i <= cur ? '#6EC3F0' : '#bf5af2';
+        dots += `<circle class="chart-dot${isCur ? ' sel' : ''}" data-block="${b.i}" cx="${xs(b.i).toFixed(1)}" cy="${ys(b.w).toFixed(1)}" r="${isCur ? 4.5 : 3}" fill="${c}"/>`;
+        hits += `<circle class="chart-hit no-flip" data-block="${b.i}" cx="${xs(b.i).toFixed(1)}" cy="${ys(b.w).toFixed(1)}" r="15" fill="transparent" style="cursor:pointer"/>`;
+    });
+
+    const xl =
+        (start < cur ? `<text x="${xs(start).toFixed(1)}" y="${H - 7}" fill="#A3A597" font-size="9" text-anchor="start">B${start + 1}</text>` : '')
+        + `<text x="${xs(cur).toFixed(1)}" y="${H - 7}" fill="#6EC3F0" font-size="9" font-weight="700" text-anchor="middle">Actuel</text>`
+        + `<text x="${xs(end).toFixed(1)}" y="${H - 7}" fill="#bf5af2" font-size="9" text-anchor="end">B${end + 1}</text>`;
+
+    return `<svg class="prog-chart no-flip" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+        ${grid}${divider}
+        ${bluePts ? `<polyline points="${bluePts}" fill="none" stroke="#6EC3F0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+        ${purpPts ? `<polyline points="${purpPts}" fill="none" stroke="#bf5af2" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+        ${dots}${hits}${xl}
+    </svg>`;
+}
+
+// ════════════════════════════════════════════
+//  CALENDRIER
+// ════════════════════════════════════════════
+function buildCalendar() {
+    if (!programRecto) return;
+    const today = startOfDay(new Date());
+    const { minDate, maxDate } = getDateBounds();
+    const months = [];
+    let cur = new Date(minDate);
+    while (cur <= maxDate) {
+        months.push({ year: cur.getFullYear(), month: cur.getMonth() });
+        cur.setMonth(cur.getMonth() + 1);
+    }
+    const ms = document.getElementById('monthSelector');
+    ms.innerHTML = months.map((m, i) => {
+        const isCurrent = m.year === today.getFullYear() && m.month === today.getMonth();
+        const yr = m.year !== today.getFullYear() ? ` ${String(m.year).slice(2)}` : '';
+        return `<div class="month-pill${isCurrent ? ' active' : ''}" data-idx="${i}">${MONTHS_SHORT[m.month]}${yr}</div>`;
+    }).join('');
+    const sc = document.getElementById('monthsScroll');
+    sc.innerHTML = months.map((m, i) => monthHTML(m, i, today, minDate, maxDate)).join('');
+    ms.querySelectorAll('.month-pill').forEach(p => {
+        p.addEventListener('click', () => {
+            const b = sc.querySelector(`.month-block[data-idx="${p.dataset.idx}"]`);
+            if (b) sc.scrollTo({ top: b.offsetTop - 4, behavior: 'smooth' });
+        });
+    });
+    sc.querySelectorAll('.day-cell:not(.empty):not(.out-of-range)').forEach(c => {
+        c.addEventListener('click', () => {
+            const ds = c.dataset.date;
+            if (!ds) return;
+            const [y, m, d] = ds.split('-').map(Number);
+            selectedDate = new Date(y, m - 1, d);
+            closeCalendar();
+            render();
+        });
+    });
+    let t;
+    sc.addEventListener('scroll', () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+            const blocks = sc.querySelectorAll('.month-block');
+            let activeIdx = 0;
+            const mid = sc.scrollTop + sc.clientHeight / 3;
+            blocks.forEach(b => { if (b.offsetTop <= mid) activeIdx = parseInt(b.dataset.idx); });
+            ms.querySelectorAll('.month-pill').forEach(p => {
+                p.classList.toggle('active', parseInt(p.dataset.idx) === activeIdx);
+            });
+        }, 80);
+    });
+}
+
+function monthHTML(mi, idx, today, minDate, maxDate) {
+    const { year, month } = mi;
+    const first = new Date(year, month, 1);
+    const last = new Date(year, month + 1, 0);
+    const offset = (first.getDay() + 6) % 7;
+    let cells = '';
+    for (let i = 0; i < offset; i++) {
+        cells += `<div class="day-cell empty"><div class="day-num"></div><div class="day-dots"></div></div>`;
+    }
+    for (let d = 1; d <= last.getDate(); d++) {
+        const date = new Date(year, month, d);
+        const isToday = isSameDay(date, today);
+        const isSelected = isSameDay(date, selectedDate);
+        const outOfRange = date < minDate || date > maxDate;
+        const past = date < today && !isToday;
+        const wd = getWorkoutData(programRecto, date);
+        const isRest = !wd?.blocks?.length;
+        const isDeload = !!wd?.isDeload;
+        const colors = getDayColors(programRecto, date);
+        const dots = colors.map(c => `<div class="day-dot" style="background:${c}"></div>`).join('');
+        let cls = 'day-cell';
+        if (isToday) cls += ' today';
+        if (isSelected) cls += ' selected';
+        if (outOfRange) cls += ' out-of-range';
+        if (isRest) cls += ' rest';
+        if (past) cls += ' past';
+        if (isDeload) cls += ' deload';
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        cells += `<div class="${cls}" data-date="${iso}"><div class="day-num">${d}</div><div class="day-dots">${dots}</div></div>`;
+    }
+    const monthName = first.toLocaleDateString('fr-FR', { month: 'long' });
+    const yearTag = year !== today.getFullYear() ? `<span class="year-tag">${year}</span>` : '';
+    const weekdays = WEEKDAYS_SHORT.map(d => `<div class="weekday-cell">${d}</div>`).join('');
+    return `<div class="month-block" data-idx="${idx}">
+        <div class="month-title">${monthName}${yearTag}</div>
+        <div class="weekday-row">${weekdays}</div>
+        <div class="day-grid">${cells}</div>
+    </div>`;
+}
+
+// ════════════════════════════════════════════
+//  TOGGLE CALENDAR
+// ════════════════════════════════════════════
+const stage = document.getElementById('stage');
+const headerDate = document.getElementById('headerDate');
+function openCalendar() {
+    buildCalendar();
+    stage.classList.add('cal-mode');
+    headerDate.classList.add('cal-open');
+    const fh = document.getElementById('flipHint');
+    if (fh) { fh.style.opacity = '0'; fh.style.pointerEvents = 'none'; }
+}
+function closeCalendar() {
+    stage.classList.remove('cal-mode');
+    headerDate.classList.remove('cal-open');
+    const fh = document.getElementById('flipHint');
+    if (fh) { fh.style.opacity = ''; fh.style.pointerEvents = ''; }
+}
+headerDate.addEventListener('click', () => {
+    stage.classList.contains('cal-mode') ? closeCalendar() : openCalendar();
+});
+
+// ════════════════════════════════════════════
+//  FLIP & SWIPE
+// ════════════════════════════════════════════
+const fc = document.getElementById('flipContainer');
+const flipHint = document.getElementById('flipHint');
+function updateFlipHint() {
+    if (!flipHint) return;
+    flipHint.innerHTML = fc.classList.contains('flipped')
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8EA6F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 L9 19 L9 13 L15 13 L15 7 L21 7"/></svg>Touche pour revenir au programme'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8EA6F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 L9 19 L9 13 L15 13 L15 7 L21 7"/></svg>Touche pour voir ta progression';
+}
+fc.addEventListener('click', (e) => {
+    if (stage.classList.contains('cal-mode')) return;
+    // Ne pas retourner la carte si on interagit avec un contrôle du verso.
+    if (e.target.closest('.no-flip')) return;
+    fc.classList.toggle('flipped');
+    updateFlipHint();
+});
+updateFlipHint();
+(function() {
+    let startX = 0, startY = 0, currentX = 0, isDragging = false, isDecided = false, isHorizontal = false, startTime = 0;
+    const SWIPE_THRESHOLD = 60;
+    const VELOCITY_THRESHOLD = 0.4;
+    function canGoPrev() {
+        const { minDate } = getDateBounds();
+        const prev = new Date(selectedDate);
+        prev.setDate(prev.getDate() - 1);
+        return prev >= minDate;
+    }
+    function canGoNext() {
+        const { maxDate } = getDateBounds();
+        const next = new Date(selectedDate);
+        next.setDate(next.getDate() + 1);
+        return next <= maxDate;
+    }
+    function go(direction) {
+        if (direction === -1 && !canGoPrev()) return false;
+        if (direction === 1 && !canGoNext()) return false;
+        selectedDate = new Date(selectedDate);
+        selectedDate.setDate(selectedDate.getDate() + direction);
+        const outClass = direction === 1 ? 'swipe-out-left' : 'swipe-out-right';
+        const inClass = direction === 1 ? 'swipe-in-left' : 'swipe-in-right';
+        fc.classList.add('swipe-anim', outClass);
+        setTimeout(() => {
+            render();
+            fc.classList.remove('swipe-anim', outClass);
+            fc.classList.add(inClass);
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    fc.classList.add('swipe-anim');
+                    fc.classList.remove(inClass);
+                    setTimeout(() => fc.classList.remove('swipe-anim'), 300);
+                });
+            });
+        }, 280);
+        return true;
+    }
+    function bounce(direction) {
+        const offset = direction === 1 ? -30 : 30;
+        fc.style.transition = 'transform .15s ease-out';
+        fc.style.transform = `translateX(${offset}px)`;
+        setTimeout(() => {
+            fc.style.transition = 'transform .25s cubic-bezier(0.33, 1, 0.68, 1)';
+            fc.style.transform = '';
+            setTimeout(() => fc.style.transition = '', 250);
+        }, 150);
+    }
+    function onStart(e) {
+        if (stage.classList.contains('cal-mode')) return;
+        if (fc.classList.contains('flipped')) return; // pas de navigation jours sur le verso
+        const touch = e.touches ? e.touches[0] : e;
+        startX = touch.clientX;
+        startY = touch.clientY;
+        currentX = 0;
+        isDragging = true;
+        isDecided = false;
+        isHorizontal = false;
+        startTime = Date.now();
+    }
+    function onMove(e) {
+        if (!isDragging || stage.classList.contains('cal-mode')) return;
+        const touch = e.touches ? e.touches[0] : e;
+        const deltaX = touch.clientX - startX;
+        const deltaY = touch.clientY - startY;
+        if (!isDecided && (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8)) {
+            isHorizontal = Math.abs(deltaX) > Math.abs(deltaY);
+            isDecided = true;
+        }
+        if (isDecided && isHorizontal) {
+            if (e.cancelable) e.preventDefault();
+            currentX = deltaX;
+            let transformX = deltaX;
+            if ((deltaX < 0 && !canGoNext()) || (deltaX > 0 && !canGoPrev())) {
+                transformX = deltaX * 0.3;
+            }
+            fc.style.transform = `translateX(${transformX}px)`;
+            fc.style.transition = 'none';
+        }
+    }
+    function onEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!isDecided || !isHorizontal) {
+            fc.style.transform = '';
+            fc.style.transition = '';
+            return;
+        }
+        const deltaX = currentX;
+        const deltaTime = Math.max(1, Date.now() - startTime);
+        const velocity = Math.abs(deltaX) / deltaTime;
+        const direction = deltaX < 0 ? 1 : -1;
+        const shouldSwipe = Math.abs(deltaX) > SWIPE_THRESHOLD || velocity > VELOCITY_THRESHOLD;
+        fc.style.transform = '';
+        fc.style.transition = '';
+        if (shouldSwipe) {
+            const success = go(direction);
+            if (!success) bounce(direction);
+        }
+    }
+    fc.addEventListener('touchstart', onStart, { passive: true });
+    fc.addEventListener('touchmove', onMove, { passive: false });
+    fc.addEventListener('touchend', onEnd);
+    fc.addEventListener('touchcancel', onEnd);
+    fc.addEventListener('mousedown', onStart);
+    window.addEventListener('mousemove', (e) => { if (isDragging) onMove(e); });
+    window.addEventListener('mouseup', onEnd);
+})();
+
+// ════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════
+
+// --- Lecture de la date cible depuis localStorage (envoyée par l'éditeur) ---
+const storedTargetDate = localStorage.getItem('benchmaster_client_target_date');
+if (storedTargetDate) {
+    const parsed = new Date(storedTargetDate);
+    if (!isNaN(parsed)) {
+        selectedDate = startOfDay(parsed);
+        localStorage.removeItem('benchmaster_client_target_date');
+    }
+}
+// Mise à jour automatique
+window.addEventListener('storage', (e) => {
+    if (urlFileMode) return; // fichier figé chargé via ?file=
+    if (e.key === 'benchmaster_client_program' && e.newValue) {
+        try {
+            const newProg = JSON.parse(e.newValue);
+            programRecto = {
+                programName: newProg.programName || 'Mon programme',
+                startDate: newProg.startDate,
+                weeks: newProg.weeks.map(week => ({
+                    week: week.week,
+                    deload: week.deload,
+                    days: week.days
+                })),
+                maxTargets: newProg.maxTargets || {},
+                progressionConfig: newProg.progressionConfig || {}
+            };
+            render();
+            buildCalendar();
+        } catch(err) { console.warn(err); }
+    }
+});
+
+// BroadcastChannel : réception instantanée depuis l'onglet éditeur
+function _applyProgramUpdate(json) {
+    if (urlFileMode) return; // fichier figé chargé via ?file=
+    try {
+        const newProg = JSON.parse(json);
+        programRecto = {
+            programName: newProg.programName || 'Mon programme',
+            startDate: newProg.startDate,
+            weeks: newProg.weeks.map(week => ({
+                week: week.week,
+                deload: week.deload,
+                days: week.days
+            })),
+            maxTargets: newProg.maxTargets || {},
+            progressionConfig: newProg.progressionConfig || {}
+        };
+        render();
+        buildCalendar();
+    } catch(err) { console.warn(err); }
+}
+if (typeof BroadcastChannel !== 'undefined') {
+    const _bmChannel = new BroadcastChannel('benchmaster_sync');
+    _bmChannel.onmessage = (e) => {
+        if (e.data && e.data.key === 'benchmaster_client_program' && e.data.value) {
+            _applyProgramUpdate(e.data.value);
+        }
+    };
+}
+
+// Polling de secours (500ms au lieu de 2000ms)
+let lastVersion = localStorage.getItem('benchmaster_client_program');
+setInterval(() => {
+    const current = localStorage.getItem('benchmaster_client_program');
+    if (current !== lastVersion) {
+        lastVersion = current;
+        if (current) _applyProgramUpdate(current);
+    }
+}, 500);
+
+// Charge les vidéos des exercices depuis bibliotheque.json (id -> URL) puis re-rend.
+fetch('bibliotheque.json').then(r => r.json()).then(lib => {
+    ['exercices', 'runExercices', 'hyroxExercices', 'cardioExercices'].forEach(k =>
+        (lib[k] || []).forEach(e => { if (e.video) videoMap[e.id] = e.video; }));
+    if (programRecto) render();
+}).catch(() => {});
+
+loadPrograms();
+</script>
+</body>
+</html>
