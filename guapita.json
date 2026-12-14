@@ -1,5 +1,5 @@
 {
-    "exportDate": "2026-12-14T09:15:58.029Z",
+    "exportDate": "2026-12-14T09:20:47.520Z",
     "programName": "Guapita",
     "programNotes": "",
     "startDate": "2026-12-13T23:00:00.000Z",
@@ -8,15 +8,13 @@
     },
     "progressionConfig": {
         "zercher": {
-            "type": "linear",
-            "increment": 2.5
+            "type": "none"
         },
         "rdl": {
             "type": "none"
         },
         "fentes": {
-            "type": "linear",
-            "increment": 2
+            "type": "none"
         },
         "leg_curl": {
             "type": "none"
@@ -100,8 +98,7 @@
                         "trainingMode": "normal",
                         "pyramideConfig": null,
                         "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2.5
+                            "type": "none"
                         },
                         "sets": [
                             {
@@ -191,8 +188,7 @@
                         "trainingMode": "normal",
                         "pyramideConfig": null,
                         "progressionConfig": {
-                            "type": "linear",
-                            "increment": 2
+                            "type": "none"
                         },
                         "sets": [
                             {
